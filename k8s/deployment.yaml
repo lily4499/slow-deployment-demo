@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: slow-deployment-demo
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: slow-deployment-demo
+  template:
+    metadata:
+      labels:
+        app: slow-deployment-demo
+    spec:
+      containers:
+        - name: slow-deployment-demo
+          image: laly9999/slow-deployment-demo:v1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
